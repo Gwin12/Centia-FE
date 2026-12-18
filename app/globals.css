@@ -1,0 +1,390 @@
+@import "tailwindcss";
+
+:root {
+  --color-white: #ffffff;
+  --color-black: #0e0e0e;
+  --color-black-60: rgba(14, 14, 14, 0.6);
+  --color-ivory: #ece9e3;
+  --color-crystal: #f7f6f4;
+  --color-crystal-92: rgba(247, 246, 244, 0.92);
+  --color-crystal-56: rgba(247, 246, 244, 0.56);
+  --color-frosted: #c3cbce;
+  --color-centia-blue: #1b2c87;
+  --container-padding: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --container-padding: 1.5rem;
+  }
+}
+
+@theme inline {
+  --color-background: var(--color-white);
+  --color-foreground: var(--color-black);
+  --color-ivory: var(--color-ivory);
+  --color-crystal: var(--color-crystal);
+  --color-frosted: var(--color-frosted);
+  --color-ink: var(--color-black);
+  --color-centia: var(--color-centia-blue);
+  --font-sans: var(--font-archivo), "Archivo", sans-serif;
+  --font-serif: var(--font-editorial), "Cormorant Garamond", Georgia, serif;
+  --font-script: var(--font-script), "Great Vibes", cursive;
+}
+
+html,
+body {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-archivo), "Archivo", sans-serif;
+  overflow-x: clip;
+}
+
+/* Container padding matching Keanis */
+.side-padding {
+  padding-inline: var(--container-padding);
+}
+
+/* Editorial typography scale mirroring Keanis Flecha S + Archivo pairing */
+.font-editorial {
+  font-family: var(--font-editorial), "Cormorant Garamond", Georgia, serif;
+}
+
+.font-script-logo {
+  font-family: var(--font-script), "Great Vibes", cursive;
+}
+
+.h1-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(2.25rem, 3.9vw, 3.625rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.h2-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.h3-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(1.875rem, 2.75vw, 2.625rem);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.h4-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(1.45rem, 2vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.24;
+}
+
+.h5-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(1.125rem, 1.45vw, 1.425rem);
+  font-weight: 400;
+  line-height: 1.22;
+}
+
+.h6-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(1rem, 1.15vw, 1.1875rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.h5-caps {
+  font-family: var(--font-archivo), sans-serif;
+  font-size: clamp(0.9375rem, 1.15vw, 1.125rem);
+  font-weight: 400;
+  letter-spacing: 0.085em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.h6-caps {
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.075em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.small-caps {
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.nav-item {
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.075em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.body-s {
+  font-family: var(--font-archivo), sans-serif;
+  font-size: clamp(0.875rem, 1vw, 1rem);
+  font-weight: 300;
+  letter-spacing: 0.012em;
+  line-height: 1.5;
+}
+
+/* Signature Keanis Nav Underline */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* =========================================================
+   KEANIS SIGNATURE BUTTON 1: .button-diamond
+   Bordered rectangular luxury button with expanding 45° diamond
+   ========================================================= */
+.button-diamond {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  border: 1px solid #0e0e0e;
+  color: #0e0e0e;
+  padding: 0.875rem 3.85rem 0.875rem 1.35rem;
+  transition: color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.button-diamond::before {
+  content: "";
+  position: absolute;
+  right: 1.25rem;
+  top: 50%;
+  width: 0.275rem;
+  height: 0.275rem;
+  border: 1px solid #0e0e0e;
+  box-sizing: content-box;
+  transform: translate(50%, -50%) rotate(45deg);
+  transition: border-width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.button-diamond:hover {
+  color: #ffffff;
+}
+
+.button-diamond:hover::before {
+  border-width: 18rem;
+  width: 0.325rem;
+  height: 0.325rem;
+}
+
+.button-diamond--light {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.button-diamond--light::before {
+  border-color: #ffffff;
+}
+
+.button-diamond--light:hover {
+  color: #0e0e0e;
+}
+
+.button-diamond .btn-text-wrap,
+.button-underline .btn-text-wrap,
+.button-noline .btn-text-wrap {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  z-index: 10;
+  line-height: 1.25;
+}
+
+.button-diamond .btn-text-primary,
+.button-underline .btn-text-primary,
+.button-noline .btn-text-primary {
+  display: block;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.button-diamond .btn-text-clone,
+.button-underline .btn-text-clone,
+.button-noline .btn-text-clone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: block;
+  transform: translateY(115%);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.button-diamond:hover .btn-text-primary,
+.button-underline:hover .btn-text-primary,
+.button-noline:hover .btn-text-primary {
+  transform: translateY(-115%);
+}
+
+.button-diamond:hover .btn-text-clone,
+.button-underline:hover .btn-text-clone,
+.button-noline:hover .btn-text-clone {
+  transform: translateY(0%);
+}
+
+/* =========================================================
+   KEANIS SIGNATURE BUTTON 2: .button-underline
+   ========================================================= */
+.button-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: #0e0e0e;
+  padding: 0.85rem 0.125rem;
+  overflow-x: hidden;
+  cursor: pointer;
+}
+
+.button-underline::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -0.5rem;
+  width: 0;
+  height: 1px;
+  background-color: #0e0e0e;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.button-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 1px;
+  background-color: #0e0e0e;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.button-underline:hover::before {
+  width: calc(100% + 1rem);
+}
+
+.button-underline:hover::after {
+  width: 0;
+}
+
+/* =========================================================
+   KEANIS SIGNATURE BUTTON 3: .button-noline
+   ========================================================= */
+.button-noline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  color: #0e0e0e;
+  padding: 0.5rem 0;
+  cursor: pointer;
+}
+
+/* Shared inline diamond indicator */
+.diamond-mark {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diamond-mark::before {
+  content: "";
+  display: block;
+  width: 0.275rem;
+  height: 0.275rem;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+  transition: width 0.35s ease, height 0.35s ease;
+}
+
+.diamond-mark::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  background-color: currentColor;
+  transform: rotate(45deg);
+  transition: width 0.35s ease, height 0.35s ease;
+}
+
+.button-underline:hover .diamond-mark::after,
+.button-noline:hover .diamond-mark::after {
+  width: 0.375rem;
+  height: 0.375rem;
+}
+
+/* Infinite smooth press marquee */
+@keyframes centia-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-centia-marquee {
+  display: flex;
+  width: max-content;
+  animation: centia-marquee 30s linear infinite;
+}
+
+.animate-centia-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbars cleanly for carousels */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
